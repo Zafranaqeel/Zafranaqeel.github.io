@@ -1,11 +1,342 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zafran Aqeel | Portfolio</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #101010;
+      color: #fff;
+      line-height: 1.6;
+    }
+    header {
+      background: #101010;
+      border-bottom: 1px solid #292929;
+      padding: 1rem 7%;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 1.3rem; font-weight: bold; }
+    .logo span { color: #5797ff; }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      margin: 0;
+      padding: 0;
+    }
+    nav a { color: #fff; text-decoration: none; }
+    nav a:hover { color: #5797ff; }
+    .menu-button {
+      display: none;
+      background: none;
+      border: 1px solid #555;
+      color: white;
+      padding: .4rem .7rem;
+      font-size: 1.2rem;
+    }
+    main { padding: 0 7%; }
+    section { padding: 5rem 0; border-bottom: 1px solid #292929; }
+    .home {
+      min-height: 570px;
+      display: flex;
+      align-items: center;
+    }
+    .home-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      width: 100%;
+    }
+    .home-text { max-width: 650px; }
+    .intro { color: #5797ff; font-size: 1rem; }
+    #home h1 { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.1; margin: .5rem 0; }
+    #home h2 { font-size: clamp(1.2rem, 3vw, 2rem); color: #aaa; font-weight: normal; margin: .5rem 0 1rem; }
+    .description { color: #aaa; max-width: 560px; }
+    .profile-photo {
+      width: 280px;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid #333;
+      background: #202020;
+    }
+    .button {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: .8rem 1.2rem;
+      background: #5797ff;
+      color: #101010;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+    .button:hover { background: #82b2ff; }
+    .section-title { font-size: 2rem; margin: 0 0 1.5rem; }
+    .section-title span { color: #5797ff; }
+    .about-text { max-width: 800px; color: #aaa; }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+    }
+    .skill {
+      border: 1px solid #444;
+      background: #1b1b1b;
+      color: #ddd;
+      padding: .6rem 1rem;
+      border-radius: 4px;
+      font-size: .9rem;
+    }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .project {
+      background: #1b1b1b;
+      border: 1px solid #303030;
+      border-radius: 7px;
+      overflow: hidden;
+    }
+    .project img {
+      display: block;
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: #222;
+    }
+    .project-info { padding: 1.2rem; }
+    .project h3 { margin: 0 0 .5rem; }
+    .project p { color: #aaa; margin: 0; font-size: .95rem; }
+    .experience {
+      border-left: 3px solid #5797ff;
+      padding: .2rem 0 .2rem 1.2rem;
+      margin: 1.5rem 0;
+    }
+    .experience h3 { margin: 0; }
+    .experience .place { color: #5797ff; font-size: .9rem; }
+    .experience p { color: #aaa; margin-bottom: 0; }
+    form { display: flex; flex-direction: column; max-width: 600px; }
+    label { margin: .7rem 0 .4rem; color: #ddd; }
+    input, textarea {
+      padding: .8rem;
+      background: #1b1b1b;
+      color: #fff;
+      border: 1px solid #444;
+      border-radius: 4px;
+      font: inherit;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    input[type="submit"] {
+      margin-top: 1rem;
+      background: #5797ff;
+      color: #101010;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    input[type="submit"]:hover { background: #82b2ff; }
+    .contact-info { color: #aaa; margin-top: 1.5rem; }
+    .contact-info a { color: #5797ff; }
+    footer { text-align: center; padding: 1.5rem; color: #777; font-size: .85rem; }
+
+    @media (max-width: 700px) {
+      header { padding: 1rem 5%; }
+      .menu-button { display: block; }
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 62px;
+        left: 0;
+        width: 100%;
+        background: #151515;
+        padding: 1.2rem 5%;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      nav ul.show { display: flex; }
+      main { padding: 0 5%; }
+      section { padding: 3.5rem 0; }
+      .home-content { flex-direction: column-reverse; align-items: flex-start; }
+      .profile-photo { width: 210px; height: 250px; }
+      .project-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-    Hello World
+
+  <header>
+    <nav>
+      <button class="menu-button" id="menuButton" aria-label="Buka menu">☰</button>
+      <ul id="navMenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="home" id="home">
+      <div class="home-content">
+        <div class="home-text">
+          <p class="intro">Hi, I'm Zafran</p>
+          <h1>Zafran Aqeel</h1>
+          <h2>Web Developer | Technology Enthusiast</h2>
+          <p class="description">
+            Saya memiliki ketertarikan pada programming, Internet of Things,
+            robotics, electronics, dan pengembangan teknologi digital.
+            Saya senang belajar, mencoba hal baru, dan membuat sesuatu yang bermanfaat.
+          </p>
+          <a class="button" href="#projects">Explore My Work</a>
+        </div>
+        <img class="profile-photo" src="Assets/zafran.webp" alt="Foto profil Zafran">
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">About Me</h2>
+      <p class="about-text">
+        Saya Zafran, pelajar SMA yang memiliki minat dalam bidang teknologi dan organisasi.
+        Saya memiliki pengalaman dalam administrasi organisasi, pengoperasian perangkat
+        audiovisual, serta pengembangan proyek sederhana berbasis mikrokontroler dan web.
+        Saya dikenal sebagai pribadi yang bertanggung jawab, disiplin, mudah beradaptasi,
+        dan senang mempelajari hal baru.
+      </p>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">My Skills</h2>
+      <div class="skills">
+        <span class="skill">HTML & CSS</span>
+        <span class="skill">Web Development</span>
+        <span class="skill">Arduino</span>
+        <span class="skill">ESP32 / IoT</span>
+        <span class="skill">Basic Programming</span>
+        <span class="skill">Microsoft Word</span>
+        <span class="skill">Microsoft Excel</span>
+        <span class="skill">Technical Operations</span>
+        <span class="skill">Leadership</span>
+        <span class="skill">Teamwork</span>
+        <span class="skill">Problem Solving</span>
+        <span class="skill">Communication</span>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">My Projects</h2>
+      <div class="project-grid">
+        <article class="project">
+          <img src="Assets/project-smarthome.webp" alt="Dokumentasi proyek Smart Home">
+          <div class="project-info">
+            <h3>Smart Home</h3>
+            <p>Eksperimen perangkat elektronik, sensor, dan Arduino yang diimplementasikan dalam sistem rumah pintar.</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <a href="https://smartbuddylab.github.io">
+            <img src="Assets/project-smartbuddy.webp" alt="Dokumentasi proyek Smart Buddy">
+          </a>
+          <div class="project-info">
+            <h3>E-Learning Platform</h3>
+            <p> Pengembangan platform e-learning untuk mendukung proses pembelajaran siswa.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2 class="section-title">Pengalaman & Organisasi</h2>
+      <div class="experience">
+        <h3>Anggota Pramuka Saka Bhayangkara (2024-Sekarang)</h3>
+        <div class="place">Organisasi Kepramukaan</div>
+        <p>Mengikuti kegiatan kepramukaan, pengembangan karakter, kedisiplinan, dan kerja sama tim.</p>
+      </div>
+
+      <div class="experience">
+        <h3>Ketua Tim Teknisi Siswa (2025-2026)</h3>
+        <div class="place">SMA Negeri 1 Lemahabang</div>
+        <p>Mengelola kesiapan perangkat audiovisual, mendukung operasional teknis acara sekolah, serta membimbing anggota tim.</p>
+      </div>
+
+      <div class="experience">
+        <h3>Sekretaris OSIS (2025-2026)</h3>
+        <div class="place">SMA Negeri 1 Lemahabang</div>
+        <p>Mengelola administrasi, dokumen, pencatatan, dan kebutuhan kesekretariatan organisasi.</p>
+      </div>
+
+      <div class="experience">
+        <h3>Sekretaris Pramuka (2025-2026)</h3>
+        <div class="place">SMA Negeri 1 Lemahabang</div>
+        <p>Mengelola administrasi, dokumen, pencatatan, dan kebutuhan kesekretariatan organisasi.</p>
+      </div>
+
+      <div class="experience">
+        <h3>Panitia Pemilihan Ketua OSIS (2024-2026)</h3>
+        <div class="place">SMA Negeri 1 Lemahabang</div>
+        <p>Menjabat sebagai Sekretaris Umum (2024), Ketua Pelaksana (2025)</p>
+      </div>
+
+      <div class="experience">
+        <h3>Olimpiade Siswa Intra Sekolah (2025)</h3>
+        <div class="place">SMA Negeri 1 Lemahabang</div>
+        <p>Pengalaman dalam mengikuti olimpiade siswa intra sekolah hingga tahap penelitian.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Contact Me</h2>
+      <p class="about-text">Punya ide, proyek, atau kesempatan kolaborasi? Hubungi saya melalui kontak berikut.</p>
+      <div class="contact-info">
+        <p>Email: <a href="mailto:zafranaqeel62@gmail.com">zafranaqeel62@gmail.com</a></p>
+        <p>Instagram: <a href="https://www.instagram.com/zfrn_6" target="_blank">@zfrn_6</a></p>
+      </div>
+      <form action="mailto:zafranaqeel62@gmail.com" method="post" enctype="text/plain">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Your email" required>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
+        <input type="submit" value="Send Message">
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Zafran Aqeel. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navMenu = document.getElementById("navMenu");
+
+    menuButton.addEventListener("click", function () {
+      navMenu.classList.toggle("show");
+    });
+
+    navMenu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navMenu.classList.remove("show");
+      });
+    });
+  </script>
 </body>
 </html>
